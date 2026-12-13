@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body { display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; background: #f0f0f0; }
+        canvas { background: white; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body>
+
+<canvas id="heartCanvas" width="300" height="300"></canvas>
+
+<script>
+    const canvas = document.getElementById('heartCanvas');
+    const ctx = canvas.getContext('2d');
+    let scale = 1;
+    let growing = true;
+
+    function drawHeart(s) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = "#ff4d4d";
+        
+        // Drawing a heart shape using Bezier curves
+        const x = 150, y = 150;
+        ctx.beginPath();
+        ctx.moveTo(x, y + 20 * s);
+        ctx.bezierCurveTo(x, y + 10 * s, x - 50 * s, y - 20 * s, x - 50 * s, y + 20 * s);
+        ctx.bezierCurveTo(x - 50 * s, y + 50 * s, x, y + 80 * s, x, y + 100 * s);
+        ctx.bezierCurveTo(x, y + 80 * s, x + 50 * s, y + 50 * s, x + 50 * s, y + 20 * s);
+        ctx.bezierCurveTo(x + 50 * s, y - 20 * s, x, y + 10 * s, x, y + 20 * s);
+        ctx.fill();
+    }
+
+    function animate() {
+        // Create a pulsating effect
+        if (growing) { scale += 0.01; if (scale > 1.2) growing = false; }
+        else { scale -= 0.01; if (scale < 0.9) growing = true; }
+
+        drawHeart(scale);
+        requestAnimationFrame(animate);
+    }
+
+    animate();
+</script>
+
+</body>
+</html>
